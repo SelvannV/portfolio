@@ -45,5 +45,5 @@ next-env.d.ts
 *.tfstate
 *.tfstate.*
 *.tfvars
-!*.tfvars.example
+!infra/terraform.tfvars
 crash.log
