@@ -7,7 +7,22 @@ import { Reveal } from "../Reveal";
 import { Badge, Card, Divider, Heading, SectionLabel } from "../ui";
 import { SectionLayout } from "./SectionLayout";
 
-const projects = projectsData as unknown as Project[];
+function isProject(data: unknown): data is Project {
+  return (
+    typeof data === "object" &&
+    data !== null &&
+    "id" in data &&
+    "title" in data &&
+    "stack" in data &&
+    "tags" in data
+  );
+}
+
+const projectsDataTyped = Array.isArray(projectsData)
+  ? projectsData.filter(isProject)
+  : [];
+
+const projects = projectsDataTyped;
 const TOTAL_PROJECT_SLOTS = 7;
 
 function unique<T>(items: T[]): T[] {
@@ -24,11 +39,18 @@ function ProjectImage({
   number: number;
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (!src || src === "__FORCE_PLACEHOLDER__" || failed) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-zinc-100 dark:bg-zinc-900">
-        <span className="absolute -right-3 -top-10 select-none text-[11rem] font-medium leading-none tracking-[-0.12em] text-zinc-200 dark:text-white/5">
+      <div
+        className="absolute inset-0 flex items-center justify-center overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+        aria-hidden="true"
+      >
+        <span
+          className="absolute -right-3 -top-10 select-none text-[11rem] font-medium leading-none tracking-[-0.12em] text-zinc-200 dark:text-white/5"
+          aria-hidden="true"
+        >
           {String(number).padStart(2, "0")}
         </span>
 
@@ -45,17 +67,28 @@ function ProjectImage({
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes="(max-width: 768px) 100vw, 50vw"
-      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-      onError={(e) => {
-        setFailed(true);
-        console.error(e);
-      }}
-    />
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className={`object-cover transition-opacity duration-300 group-hover:scale-[1.02] ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          setFailed(true);
+        }}
+        priority={number <= 2}
+      />
+      {!loaded && (
+        <div
+          className="absolute inset-0 animate-pulse bg-zinc-200 dark:bg-zinc-800"
+          aria-hidden="true"
+        />
+      )}
+    </>
   );
 }
 

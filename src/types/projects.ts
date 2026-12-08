@@ -2,17 +2,8 @@ export type Project = {
   id: number;
   title: string;
   description: string;
-  links?: Record<string, string>;
+  links?: Record<string, string | undefined>;
   image: string;
   stack: string[];
-  tags: (
-    | "archived"
-    | "live"
-    | "in progress"
-    | "new"
-    | "deprecated"
-    | "open source"
-    | "featured"
-    | "experimental"
-  )[];
+  tags: string[];
 };

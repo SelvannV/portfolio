@@ -13,75 +13,12 @@ import {
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import type { SimpleIcon } from "simple-icons";
-import {
-  siAndroid,
-  siApple,
-  siBehance,
-  siBluesky,
-  siDiscord,
-  siDribbble,
-  siFacebook,
-  siFigma,
-  siGit,
-  siGithub,
-  siGitlab,
-  siGmail,
-  siGoogle,
-  siInstagram,
-  siJavascript,
-  siMastodon,
-  siMedium,
-  siNotion,
-  siNpm,
-  siPinterest,
-  siReddit,
-  siSnapchat,
-  siSoundcloud,
-  siSpotify,
-  siStackoverflow,
-  siSteam,
-  siTelegram,
-  siThreads,
-  siTiktok,
-  siTwitch,
-  siX,
-  siYoutube,
-} from "simple-icons/icons";
+import { siGithub, siInstagram } from "simple-icons/icons";
 import { SectionLayout } from "./SectionLayout";
 
 const BRAND_ICONS: Record<string, SimpleIcon> = {
-  android: siAndroid,
-  apple: siApple,
-  behance: siBehance,
-  bluesky: siBluesky,
-  discord: siDiscord,
-  dribbble: siDribbble,
-  facebook: siFacebook,
-  figma: siFigma,
-  git: siGit,
   github: siGithub,
-  gitlab: siGitlab,
-  gmail: siGmail,
-  google: siGoogle,
   instagram: siInstagram,
-  javascript: siJavascript,
-  mastodon: siMastodon,
-  medium: siMedium,
-  notion: siNotion,
-  npm: siNpm,
-  pinterest: siPinterest,
-  reddit: siReddit,
-  snapchat: siSnapchat,
-  soundcloud: siSoundcloud,
-  spotify: siSpotify,
-  stackoverflow: siStackoverflow,
-  steam: siSteam,
-  telegram: siTelegram,
-  threads: siThreads,
-  tiktok: siTiktok,
-  twitch: siTwitch,
-  x: siX,
-  youtube: siYoutube,
 };
 
 const PROFESSIONAL_LINKS = contact.professional;
@@ -144,7 +81,7 @@ export function Contact() {
             <button
               type="button"
               onClick={copyEmail}
-              className="select-text group mt-8 inline-flex cursor-pointer items-center gap-3 border-b border-zinc-300 pb-3 text-lg font-medium text-zinc-950 transition-colors hover:border-primary-600 hover:text-primary-600 dark:border-zinc-700 dark:text-white dark:hover:border-primary-400 dark:hover:text-primary-400"
+              className="select-none group mt-8 inline-flex items-center gap-3 border-b border-zinc-300 pb-3 text-lg font-medium text-zinc-950 transition-colors hover:border-primary-600 hover:text-primary-600 dark:border-zinc-700 dark:text-white dark:hover:border-primary-400 dark:hover:text-primary-400"
               aria-label={
                 copied ? "Email copied" : `Copy email address ${contact.email}`
               }
