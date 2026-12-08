@@ -1,20 +1,26 @@
 "use client";
 
 import styles from "@/css/scroll.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateProgress = () => {
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
 
-      const progress =
-        scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+      frameRef.current = requestAnimationFrame(() => {
+        const scrollableHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
 
-      setScrollProgress(Math.round(progress));
+        const progress =
+          scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+
+        setScrollProgress(Math.round(progress));
+        frameRef.current = null;
+      });
     };
 
     updateProgress();
@@ -23,6 +29,7 @@ export function ScrollProgress() {
     window.addEventListener("resize", updateProgress);
 
     return () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };

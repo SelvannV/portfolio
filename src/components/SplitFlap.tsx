@@ -61,7 +61,7 @@ export function SplitFlap({
             className="absolute inset-0 flex items-center justify-center font-mono font-semibold leading-none"
             style={{ fontSize }}
           >
-            {character === " " ? "\u00a0" : character}
+            {character === " " ? " " : character}
           </span>
 
           {/* Central cut */}

@@ -8,6 +8,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -107,10 +108,13 @@ function angleAt(flight: Flight, t: number) {
 export function FlightPaths() {
   const { paused } = useFlightPaths();
   const [planes, setPlanes] = useState<PlaneState[]>([]);
+  const pausedRef = useRef(paused);
 
   useEffect(() => {
-    if (paused) return;
+    pausedRef.current = paused;
+  }, [paused]);
 
+  useEffect(() => {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let now = performance.now();
@@ -140,6 +144,7 @@ export function FlightPaths() {
     const tick = (timestamp: number) => {
       frame = requestAnimationFrame(tick);
 
+      if (pausedRef.current) return;
       if (timestamp - lastUpdate < UPDATE_INTERVAL) return;
       lastUpdate = timestamp;
 
@@ -177,10 +182,10 @@ export function FlightPaths() {
     frame = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div
