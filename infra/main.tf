@@ -30,13 +30,6 @@ resource "scaleway_container" "app" {
     HOSTNAME                = "0.0.0.0"
   }
 
-  liveness_probe {
-    http {
-      path = "/"
-    }
-    failure_threshold = 3
-    interval          = "10s"
-  }
 }
 
 resource "scaleway_container_domain" "custom" {
