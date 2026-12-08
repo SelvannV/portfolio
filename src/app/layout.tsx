@@ -5,20 +5,24 @@ import "./globals.css";
 const martianMono = Martian_Mono({
   variable: "--font-martian-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Portfolio - Selvann V",
+  description: "French student & Developer portfolio",
   icons: {
     icon: [
       {
@@ -62,6 +66,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
       </head>
 
       <body className="flex min-h-full flex-col">{children}</body>

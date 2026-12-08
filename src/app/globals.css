@@ -2,6 +2,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -57,8 +66,42 @@ body {
   html {
     scroll-behavior: auto;
   }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 ::selection {
   @apply bg-primary-500 text-white;
+}
+
+/* Performance: will-change for animated elements */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Background grid mask utilities */
+.background-grid-mask {
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+}
+
+/* Cursor spotlight */
+.cursor-spotlight {
+  --glow-opacity: 0.25;
+  mask-image:
+    radial-gradient(
+      circle clamp(120px, 15vw, 240px) at var(--x, -1000px) var(--y, -1000px),
+      black,
+      transparent
+    ),
+    radial-gradient(ellipse at center, black 25%, transparent 85%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 }

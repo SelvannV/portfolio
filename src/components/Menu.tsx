@@ -46,6 +46,34 @@ function MenuButton({
   );
 }
 
+function throttle<T extends (...args: unknown[]) => unknown>(
+  fn: T,
+  delay: number,
+): T {
+  let lastCall = 0;
+  let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+  return ((...args: Parameters<T>) => {
+    const now = Date.now();
+    const remaining = delay - (now - lastCall);
+
+    if (remaining <= 0) {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      lastCall = now;
+      fn(...args);
+    } else if (!timeoutId) {
+      timeoutId = setTimeout(() => {
+        lastCall = Date.now();
+        timeoutId = null;
+        fn(...args);
+      }, remaining);
+    }
+  }) as T;
+}
+
 export function Menu() {
   const [activeItem, setActiveItem] = useState("introduction");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,7 +86,6 @@ export function Menu() {
 
       if (sections.length === 0) return;
 
-      // Ensure the final section becomes active at the bottom of the page.
       const atBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2;
@@ -68,7 +95,6 @@ export function Menu() {
         return;
       }
 
-      // Use a fixed point in the viewport to identify the active section.
       const referenceY = window.innerHeight * 0.35;
 
       const currentSection = sections.find((section) => {
@@ -81,16 +107,18 @@ export function Menu() {
       }
     };
 
-    updateActiveSection();
+    const throttledUpdate = throttle(updateActiveSection, 100);
 
-    window.addEventListener("scroll", updateActiveSection, {
+    throttledUpdate();
+
+    window.addEventListener("scroll", throttledUpdate, {
       passive: true,
     });
-    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("resize", throttledUpdate);
 
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("scroll", throttledUpdate);
+      window.removeEventListener("resize", throttledUpdate);
     };
   }, []);
 
@@ -149,7 +177,7 @@ export function Menu() {
               type="button"
               onClick={() => navigateTo(activeItem)}
               className="flex min-w-0 items-center gap-3 px-2 py-2 text-left font-martian text-xs uppercase tracking-wider"
-              aria-label={`Current section: ${activeLabel}`}
+              aria-label={`Navigate to ${activeLabel} section`}
             >
               <span className="text-zinc-500 dark:text-zinc-400">
                 {String(activeIndex).padStart(2, "0")}

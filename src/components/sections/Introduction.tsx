@@ -30,7 +30,7 @@ export function Introduction() {
           </Heading>
 
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400 sm:mt-8 sm:text-lg">
-            French student & Developper
+            French student & Developer
           </p>
         </Reveal>
       </div>
