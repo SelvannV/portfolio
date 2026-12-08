@@ -21,7 +21,7 @@ terraform {
     use_lockfile                = true
 
     endpoints = {
-      s3 = "https://s3.fr-par.scw.cloud"
+      s3 = "https://slvnn.s3.fr-par.scw.cloud"
     }
   }
 }
