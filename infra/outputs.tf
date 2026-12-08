@@ -1,6 +1,6 @@
 output "registry_endpoint" {
   description = "Scaleway Container Registry endpoint."
-  value       = scaleway_registry_namespace.main.endpoint
+  value       = data.scaleway_registry_namespace.main.endpoint
 }
 
 output "container_namespace_id" {

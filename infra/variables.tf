@@ -22,12 +22,6 @@ variable "scaleway_project_id" {
   default     = null
 }
 
-variable "registry_is_public" {
-  type        = bool
-  description = "Whether images in the Scaleway Container Registry namespace are publicly pullable."
-  default     = false
-}
-
 variable "image_name" {
   type        = string
   description = "Docker image name inside the registry namespace (matches Dockerfile / CI workflow)."
